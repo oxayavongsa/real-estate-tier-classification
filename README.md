@@ -1,112 +1,108 @@
-# AAI-501 Final Project: Real Estate Pricing Tier Classification
+<div align="center">
 
-Welcome to our AAI-501 Intro to Artificial Intelligence project. We're delving into the complexities of real estate pricing, aiming to make this intricate market more accessible to buyers, sellers, and enthusiasts alike. Our journey uses Python and Jupyter Notebooks to sift through a Real Estate dataset, exploring various classification algorithms to predict pricing tiers accurately.
+# 🏘️ Real Estate Pricing Tier Classification
 
-## <span style="color:green;">**Project Overview**</span>
+**Classifying 1.38M U.S. home listings into pricing tiers with six ML models, from Logistic Regression to a Keras MLP.**
 
-The real estate market is a tapestry woven from various factors — location, property features, economic conditions, and more. Our mission? To unravel this complexity by creating a model that classifies properties into distinct pricing tiers. This tool is designed to empower decision-making, offering insights that pave the way for a deeper market understanding.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Course](https://img.shields.io/badge/USD%20MS--AAI-AAI--501%20Final%20Project-002868)
 
-Utilizing Python and Jupyter Notebooks allows us to efficiently process and model data, exploring algorithms from Logistic Regression to Gradient Boosting. Our goal is to illuminate patterns within the real estate realm, making the market's intricacies navigable for all.
+</div>
 
-Our data is sourced from this Kaggle dataset, offering a comprehensive view of the current real estate landscape.
-### **<a href="https://www.kaggle.com/datasets/ahmedshahriarsakib/usa-real-estate-dataset/data?select=realtor-data.zip.csv">Dataset Website**
+## Overview
+Home prices depend on location, size, and market conditions, which makes it hard for buyers and sellers to judge where a property really sits. This project turns the question into a **multi-class classification problem**: given beds, baths, lot size, living area, city, and state, predict which pricing tier a listing belongs to.
 
-### **Classification Criteria for Residential Properties:**
+| Tier | Price range |
+|---|---|
+| Starter Homes (Tier 1) | ≤ $300,000 |
+| Family-Friendly Homes (Tier 2) | $300,001 – $500,000 |
+| Executive Properties (Tier 3) | $500,001 – $1,000,000 |
+| Luxury Estates (Tier 4) | > $1,000,000 |
 
-* Starter Homes (Tier 1): Affordable options priced below $300,000, ideal for first-time homebuyers or those on a budget. These properties provide entry-level opportunities in various regions or suburban areas.
+After IQR outlier removal, the modeling set held **1,382,006 listings** across Tiers 1–3 (Tier 4 fell outside the price fences), split 80/20 into 1,105,604 train / 276,402 test rows.
 
-* Family-Friendly Homes (Tier 2): Mid-range properties priced between $300,001 and $500,000, offering ample space and amenities suitable for families. This tier includes single-family homes, townhouses, or condos with multiple bedrooms and family-oriented features.
+## 📊 Key Results
+From the outputs of `Final-Team-4-Real-Estate-Complete 3.ipynb` (test set, n = 276,402):
 
-* Executive Properties (Tier 3): Upscale living options priced between $500,001 and $1,000,000, featuring modern amenities and convenient access to urban facilities. Executive homes in desirable neighborhoods, upscale condos, or luxury townhouses cater to discerning buyers seeking premium features.
+| Model | Accuracy | Macro F1 | AUC-ROC (OvR) |
+|---|---|---|---|
+| **Random Forest** | **0.760** | **0.72** | **0.894** |
+| K-Nearest Neighbors (k=5) | 0.702 | 0.66 | n/a |
+| Gradient Boosting | 0.682 | 0.62 | n/a |
+| Naive Bayes | 0.600 | 0.49 | 0.716 |
+| Logistic Regression | 0.578 | 0.45 | n/a |
+| Deep Learning (MLP) | 0.656 (val) | n/a | n/a |
 
-* Luxury Estates (Tier 4): High-end properties priced above $1,000,000, offering expansive living spaces, premium finishes, and exclusive locations. Luxury estates provide affluent buyers with amenities such as swimming pools, private gyms, and meticulously landscaped grounds.
+- **Random Forest was the best model**, reaching 0.85 F1 on Starter Homes, the largest class.
+- Mid-market Family-Friendly homes were the hardest tier to separate (best F1 0.63), as expected for a band that overlaps both neighbors.
+- `bath` (r = 0.40), `house_size` (0.33), and `bed` (0.22) had the strongest correlation with price. Chi-square tests confirmed every feature was significantly associated with tier.
 
-<i>These pricing tiers help categorize residential properties based on their price range and features, providing valuable insights for buyers and sellers in the real estate market.These tiers, shaped by market dynamics and detailed analysis, form the backbone of our model, ensuring relevance and adaptability in our market predictions.</i>
+## 🔧 Approach
+```mermaid
+flowchart LR
+  A[Kaggle USA Real Estate<br/>2.2M listings] --> B[Clean<br/>drop IDs, median impute,<br/>US states only, dedupe]
+  B --> C[Define pricing tiers]
+  C --> D[IQR outlier removal]
+  D --> E[EDA + chi-square<br/>+ correlation]
+  E --> F[Label-encode city/state<br/>80/20 split]
+  F --> G[RF · GBM · KNN · LR · NB · MLP]
+  G --> H[Accuracy · F1 · AUC-ROC]
+```
 
-## **Technologies Used**
+## 🗂️ Dataset
+**USA Real Estate Dataset** by Ahmed Shahriar Sakib ([Kaggle](https://www.kaggle.com/datasets/ahmedshahriarsakib/usa-real-estate-dataset/data?select=realtor-data.zip.csv)), scraped from [Realtor.com](https://www.realtor.com/). Fields include price, bed, bath, acre_lot, house_size, city, state, and zip code. The data is not stored in this repo. The notebook downloads it with the Kaggle API.
 
-This project is implemented using the following technologies:
-* Python: Our cornerstone for data manipulation and analysis.
-* Jupyter Notebook: For interactive modeling and visualization.
-* Classification Algorithms: Including Logistic Regression, Decision Trees, and more, to finely tune our predictions.
-* Powerpoint: Recording our presentation.
+## 🧰 Tech Stack
+Python · pandas · NumPy · scikit-learn · TensorFlow/Keras · XGBoost · SciPy · Matplotlib · Seaborn · Kaggle API
 
-## **Getting Started**
+## 📁 Repository Structure
+```
+real-estate-tier-classification/
+├── Final-Team-4-Real-Estate-Complete 3.ipynb   # full pipeline: data → EDA → 6 models
+├── README.md
+├── License
+└── .gitignore
+```
 
-To embark on this exploratory journey with us:
+## ▶️ How to Run
+1. Create a Kaggle API token (Kaggle → Settings → *Create New Token*) and place `kaggle.json` in `~/.kaggle/`.
+2. Install and launch:
+```bash
+git clone https://github.com/oxayavongsa/real-estate-tier-classification.git
+cd real-estate-tier-classification
+pip install kaggle pandas numpy matplotlib seaborn scipy scikit-learn xgboost tensorflow notebook
+jupyter notebook "Final-Team-4-Real-Estate-Complete 3.ipynb"
+```
+The notebook runs `kaggle datasets download -d ahmedshahriarsakib/usa-real-estate-dataset` and unzips `realtor-data.zip.csv` automatically. Expect long training times on ~1.1M rows.
 
-1. Ensure Python is installed on your device (official Python website).
-2. Install Jupyter Notebook via terminal or command prompt with pip install notebook.
-3. Clone our project repository to your machine.
-4. Navigate to the project directory and launch Jupyter Notebook by executing Jupyter Notebook.
-5. Open the .ipynb files to dive into our analysis and models.
+<details>
+<summary><b>📚 References</b></summary>
 
-## **Algorithms to Investigate**
+- Marx, S. (2024). *Majority of older homeowners plan to stay in their home as they age: Redfin.* HousingWire.
+- Rothstein, R., Basile, C., & Jennings, C. (2024). *Housing Market Predictions For 2024.* [Forbes Advisor](https://www.forbes.com/advisor/mortgages/real-estate/housing-market-predictions/).
+- Shakib, A. S. (2024). *USA Real Estate Dataset.* Kaggle.
+- Sweet, J. (2020). *History of the housing market over the last 50 years.* [Stacker](https://stacker.com/money/history-housing-market-over-last-50-years).
+- *Typical U.S. Home Values by State* (2024). [Datawrapper](https://www.datawrapper.de/_/UjLtA/).
+- Yu, H., & Wu, J. (2016). *Real Estate Price Prediction with Regression and Classification.* [Stanford CS229](https://cs229.stanford.edu/proj2016/report/WuYu_HousingPrice_report.pdf).
+- Banjara, B. (2023). *Guide to Build Real Estate Price Prediction Model using ML algorithms.* [Medium](https://medium.com/@rubiks1200/guide-to-build-real-estate-price-prediction-model-using-ml-algorithms-254b441057bb).
+</details>
 
-We plan to explore multiple classification algorithms, including:
-- **Logistic Regression**
-- **K-Nearest Neighbors (KNN)**
-- **Random Forest**
-- **Naive Bayes**
-- **Deep Learning Neural Networks**
-- **Gradient Boosting**
+## 👥 Team
+- **Outhai Xayavongsa (Thai)**
+- **Laxmi Sulakshana Rapolu**
+- **Daniel Shifrin**
 
-### **Problem Statement**
+Course: AAI-501 Introduction to Artificial Intelligence, University of San Diego (M.S. Applied Artificial Intelligence)
 
-**Pricing Tier Classification:** Create a classification model to categorize housing listings into pricing tiers based on features such as the number of bedrooms, bathrooms, lot size, living space size, and location. The goal is to classify properties into different price ranges, enabling buyers and sellers to identify suitable options within their budget constraints and market expectations. 
+## 📄 License
+MIT. See [License](License).
 
-### **System Intention**
-
-The project involves:
-- Data cleaning and preparation
-- Defining pricing tiers
-- Encoding categorical values
-- Feature selection and dataset splitting
-- Model selection, training, and evaluation
-- Integration, deployment, and monitoring of models
-
-### **Focus Areas**
-
-- **Data Quality and Preparation**: Handling missing values, outliers, and imbalanced classes.
-- **Feature Selection**: Identifying and engineering relevant features.
-- **Model Complexity**: Balancing complexity with performance to avoid overfitting.
-- **Computational Resources**: Ensuring efficient training and evaluation.
-- **Ethical and Fairness Considerations**: Ensuring the model's fairness and transparency.
-
-### **Expected Behaviors and Problem Handling**
-
-We aim to provide a reliable classification of real estate into pricing tiers using advanced algorithms like random forests, K-Nearest Neighbors (KNN), and gradient boosting, ensuring accuracy through rigorous data preprocessing and model evaluation.
-
-## **Reference List**
-
-- Marx, S. (2024, April 2). Majority of older homeowners plan to stay in their home as they age: Redfin. HousingWire. Retrieved April 6, 2024, from https://www.housingwire.com/articles/majority-of-older-homeowners-plan-to-stay-in-their-home-as-they-age-redfin/#:~:text=Furthermore%2C%20nearly%2080%25%20of%20boomers,bought%20a%20new%20home%20today
-- Rothstein, R., Basile, C., & Jennings, C. (2024, April 2). Housing Market Predictions For 2024: When Will Home Prices Be Affordable Again? Forbes Advisor. Retrieved April 3, 24, from https://www.forbes.com/advisor/mortgages/real-estate/housing-market-predictions/
-- Shakib, A. S. (2024). USA Real Estate Dataset. Kaggle. Retrieved March 31, 2024, from https://www.kaggle.com/datasets/ahmedshahriarsakib/usa-real-estate-dataset/data?select=realtor-data.zip.csv
-- Sweet, J. (2020, October 23). History of the housing market over the last 50 years. Stacker. Retrieved April 3, 2024, from https://stacker.com/money/history-housing-market-over-last-50-years
-- “Typical U.S. Home Values by State." (2024). Datawrapper. Retrieved April 6, 2024, from https://www.datawrapper.de/_/UjLtA/
-- Yu, H., & Wu, J. (2016). Real Estate Price Prediction with Regression and Classification. In CS 229 Autumn 2016 Project, CS 229 Autumn 2016 Project Final Report. https://cs229.stanford.edu/proj2016/report/WuYu_HousingPrice_report.pdf
-- Banjara, B. (2023, November 5). Guide to Build Real Estate Price Prediction Model using ML algorithms. Medium. https://medium.com/@rubiks1200/guide-to-build-real-estate-price-prediction-model-using-ml-algorithms-254b441057bb
-
-## **Project Presentation**
-
-To provide a comprehensive overview of our research, findings, and the journey of our project, we have recorded a detailed presentation. This presentation covers our methodologies, data analysis, key insights, and the conclusions we've drawn from our exploration of real estate pricing tiers using machine learning algorithms.
-
-Watch our presentation to see our project come to life, understand our process, and get insights into the real estate market through our analysis.
-
-### <a href="https://www.youtube.com/watch?v=video_id" target="_blank">**Watch the Presentation on YouTube**</a>
-
-<I>Note: The link will be updated once our presentation is live on YouTube.</i>
-
-## **Acknowledgments**
-
-Our heartfelt thanks to all contributors and advisors who have offered their insights and support throughout this project.
-
-## Kaggle collected data from -
-
-https://www.realtor.com/ - A real estate listing website operated by the News Corp subsidiary Move, Inc. and based in Santa Clara, California. It is the second most visited real estate listing website in the United States as of 2021, with over 100 million monthly active users.
-
-## **Contact Us**
-Got questions or suggestions? Reach out to us at **<a href="https://github.com/oxayavongsa/aai-501-final-team-4">GitHub**
-
-
-<!-- Include more sections as needed -->
+---
+<div align="center">
+Built by <a href="https://github.com/oxayavongsa">Outhai (Thai) Xayavongsa</a> · <a href="https://oxayavongsa.github.io/ai-automation-portfolio/">Portfolio</a>
+</div>
