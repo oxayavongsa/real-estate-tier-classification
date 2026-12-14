@@ -11,6 +11,7 @@
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Course](https://img.shields.io/badge/USD%20MS--AAI-AAI--501%20Final%20Project-002868)
+[![Video](https://img.shields.io/badge/Watch-YouTube-red?logo=youtube)](https://youtu.be/emlKCF9z5Bo)
 
 </div>
 
