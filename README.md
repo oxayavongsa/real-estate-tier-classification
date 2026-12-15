@@ -4,6 +4,10 @@
 
 **Classifying 1.38M U.S. home listings into pricing tiers with six ML models, from Logistic Regression to a Keras MLP.**
 
+<a href="https://youtu.be/emlKCF9z5Bo"><img src="https://img.youtube.com/vi/emlKCF9z5Bo/hqdefault.jpg" width="480" alt="Watch the presentation on YouTube"></a>
+
+**[🎥 Watch the presentation on YouTube](https://youtu.be/emlKCF9z5Bo)**
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
